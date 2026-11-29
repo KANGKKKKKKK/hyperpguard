@@ -8,7 +8,7 @@ build/
 # 签名与本地环境
 *.jks
 *.keystore
-!debug.keystore
+
 android-stub.jar
 .KEEP.txt
 
