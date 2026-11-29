@@ -40,7 +40,7 @@
 
 ## 安装
 
-> **从 2.0.4 升级到 2.1.0 必须先卸载旧版**：2.1.0 换了签名密钥（2.0.4 及更早用的是仓库内公开的 debug keystore）。卸载不会丢开关配置（权威在 `Settings.Global` 的 `hyperpguard_conf`，`shared_prefs/pg.xml` 只是界面缓存，缺失时自动回填）；LSPosed 里确认一次模块与作用域即可（`pm uninstall -k` 保留数据时，模块记录与作用域都还在）。新证书 SHA-256：`78:E4:B8:7D:66:62:81:75:D1:D3:B1:90:14:BA:7E:A8:A3:DC:75:9B:58:C5:06:75:15:F2:DB:DD:98:17:27:AF`（`apksigner verify --print-certs` 可核对）。
+> **从 2.0.4 升级到 2.1.0 必须先卸载旧版**：2.1.0 换了签名密钥（2.0.4 及更早用的是仓库内公开的 debug keystore）。卸载不会丢开关配置（权威在 `Settings.Global` 的 `hyperpguard_conf`，`shared_prefs/pg.xml` 只是界面缓存，缺失时自动回填）；重装后 LSPosed 里的模块开关是关的，手动打开；再打开应用，它会自己请求全部作用域，LSPosed 弹通知确认即可。新证书 SHA-256：`78:E4:B8:7D:66:62:81:75:D1:D3:B1:90:14:BA:7E:A8:A3:DC:75:9B:58:C5:06:75:15:F2:DB:DD:98:17:27:AF`（`apksigner verify --print-certs` 可核对）。
 
 1. 安装 `HyperPGuard`
 2. 在 LSPosed 中启用「HyperPGuard」

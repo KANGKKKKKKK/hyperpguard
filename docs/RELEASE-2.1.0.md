@@ -15,13 +15,14 @@
 1. 记下当前开关状态（或先用「配置导入导出」导出一份到 Download）
 2. 卸载旧版 HyperPGuard（`pm uninstall -k` 保留数据的路径也行）
 3. 安装 2.1.0
-4. 回到 LSPosed：确认模块处于启用状态、作用域仍在；如果列表里没有或提示重新确认，就手动启用并勾选一次（2.1.0 实测：数据库里的模块记录与作用域都还在，但 LSPosed 界面仍要人确认一次）
-5. 重装后进模块点一次「重启」或「全部重启」，让目标进程重新注入
+4. 打开 LSPosed，把 HyperPGuard 的模块开关重新打开（重装后它是关的）
+5. 直接打开 HyperPGuard：首次打开会自己向 LSPosed 请求全部作用域，LSPosed 管理器随后弹一条通知，点确认即可
+6. 回模块点一次「重启」或「全部重启」，让目标进程重新注入
 
 ## 卸载会丢什么、不会丢什么
 
 - **不会丢**：开关配置。模块把配置写在系统设置 `Settings.Global` 的 `hyperpguard_conf` 里，`Config.get` 在本地 SharedPreferences 缺失时会回落到它，卸载应用不会清系统设置。
-- **不会丢**：LSPosed 作用域是按包名记录的，与签名无关。
+- **会丢**：LSPosed 里的模块开关（重装后是关的，需要手动打开）。作用域不用逐个勾：打开应用时它会自己请求全部作用域，LSPosed 弹通知确认即可。
 - **会丢（普通卸载时）**：界面本地的 SharedPreferences（`shared_prefs/pg.xml`，UI 侧的读写缓存）。它不是权威源，卸载后由 `Settings.Global` 的 `hyperpguard_conf` 回填；用 `pm uninstall -k` 时连这份缓存也保留。`自定义规则` 若只存在本地副本，请先用导出功能备份。
 
 ## 风险提示
