@@ -27,6 +27,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: 隐私扫描
+        run: sh scripts/check_no_private.sh
+
       - name: 纯函数断言
         run: sh scripts/run-pure-tests.sh
 
