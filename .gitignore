@@ -26,3 +26,17 @@ README-TMP.txt
 *.db
 *.db-wal
 *.db-shm
+
+# 根目录临时件（截图 / uiautomator dump / 日志 / 口令 / 抓包）：只锚定仓库根，不影响 res、docs
+/ui*.xml
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/*.log
+/logcat*.txt
+/*.pass
+/*.conf
+/*.pcap
+/state*.json
+/screencap*
