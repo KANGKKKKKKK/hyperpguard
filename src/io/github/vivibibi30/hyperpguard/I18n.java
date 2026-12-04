@@ -225,7 +225,7 @@ final class I18n {
                 "Only the /speech/ path is blocked; text translation still works");
 
         // 界面骨架
-        EN.put("开关打开 = 拦截该行为（「记录未命中」「热重载」是功能开关，见各自说明），关闭 = 放行", "On = block (the logging and hot-reload rows are feature switches, see their description), off = allow");
+        EN.put("开关打开 = 拦截该行为，关闭 = 放行", "On = block, off = allow");
         EN.put("总开关", "Master switch");
         EN.put("关闭后本模块在所有进程不生效", "When off, the module does nothing in any process");
         EN.put("路径特征", "Path matching");
